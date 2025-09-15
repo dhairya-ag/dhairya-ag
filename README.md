@@ -1,6 +1,6 @@
 ## Hi there 👋
 MY Name is Dhairya 
-Perauing btech from Galgotias university 
+Persuing btech from Galgotias university 
 
 <!--
 **dhairya-ag/dhairya-ag** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
