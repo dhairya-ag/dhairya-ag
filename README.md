@@ -9,6 +9,9 @@
 
 </div>
 
+<details open>
+<summary><strong>🧑‍💻 About Dhairya</strong> · <code>cat about.txt</code></summary>
+
 ```text
 ┌─[dhairya-ag@github]─[~/profile]
 └──╼ $ cat about.txt
@@ -16,12 +19,22 @@
 
 Hey! I’m **Dhairya Agarwal**, a B.Tech Computer Science student specializing in **AI & Machine Learning at Galgotias University**. I enjoy building practical applications, learning how systems work, and solving problems through code. I’ve solved **400+ coding problems** and use Codolio to bring my coding profile together.
 
+</details>
+
+<details open>
+<summary><strong>⚡ Currently</strong> · <code>~/currently</code></summary>
+
+
+
 ```text
 ┌─[~/currently]
 ├── learning: machine learning · data structures · iOS development
 ├── building: Java applications with clean OOP and database design
 └── looking for: projects, internships, and good engineering conversations
 ```
+</details>
+
+
 
 ## `> tech --stack`
 
@@ -78,9 +91,16 @@ A Java application for managing hostel mess records and billing, using object-or
 ## `> ./connect`
 
 <div align="center">
+<details open>
+<summary><strong>🔗 Connect with me</strong> · <code>choose a profile</code></summary>
+
+
 
 [![Codolio](https://img.shields.io/badge/Codolio-view_profile-00f7a5?style=for-the-badge)](https://codolio.com/profile/coodolio)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-connect-00f7a5?style=for-the-badge&logo=linkedin&logoColor=black)](https://www.linkedin.com/in/dhairya-agarwal-33907a315/)
+
+</details>
+
 
 </div>
 
