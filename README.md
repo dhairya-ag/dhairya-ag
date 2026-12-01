@@ -58,8 +58,8 @@ A Java application for managing hostel mess records and billing, using object-or
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=dhairya-ag&show_icons=true&hide_border=true&bg_color=0d1117&title_color=00f7a5&icon_color=00f7a5&text_color=c9d1d9&rank_icon=github" alt="GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=dhairya-ag&layout=compact&hide_border=true&bg_color=0d1117&title_color=00f7a5&text_color=c9d1d9" alt="Most used languages" />
+<img height="165" src="https://github-stats-extended.vercel.app/api?username=dhairya-ag&show_icons=true&hide_border=true&bg_color=0d1117&title_color=00f7a5&icon_color=00f7a5&text_color=c9d1d9&rank_icon=github" alt="GitHub stats" />
+<img height="165" src="https://github-stats-extended.vercel.app/api/top-langs/?username=dhairya-ag&layout=compact&hide_border=true&bg_color=0d1117&title_color=00f7a5&text_color=c9d1d9" alt="Most used languages" />
 
 </div>
 
