@@ -79,7 +79,7 @@ A Java application for managing hostel mess records and billing, using object-or
 
 <div align="center">
 
-[![Codolio](https://img.shields.io/badge/Codolio-view_profile-00f7a5?style=for-the-badge)](https://codolio.com/profile/dhairya0403)
+[![Codolio](https://img.shields.io/badge/Codolio-view_profile-00f7a5?style=for-the-badge)](https://codolio.com/profile/coodolio)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-connect-00f7a5?style=for-the-badge&logo=linkedin&logoColor=black)](https://www.linkedin.com/in/dhairya-agarwal-33907a315/)
 
 </div>
