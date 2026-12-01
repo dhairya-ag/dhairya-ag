@@ -7,9 +7,7 @@
 [![Profile views](https://komarev.com/ghpvc/?username=dhairya-ag&label=PROFILE+VIEWS&color=00f7a5&style=flat-square)](https://github.com/dhairya-ag)
 [![GitHub followers](https://img.shields.io/github/followers/dhairya-ag?label=FOLLOWERS&style=flat-square&color=00f7a5)](https://github.com/dhairya-ag?tab=followers)
 
-</div>
-
-<details open>
+</div><details>
 <summary><strong>🧑‍💻 About Dhairya</strong> · <code>cat about.txt</code></summary>
 
 ```text
@@ -19,9 +17,7 @@
 
 Hey! I’m **Dhairya Agarwal**, a B.Tech Computer Science student specializing in **AI & Machine Learning at Galgotias University**. I enjoy building practical applications, learning how systems work, and solving problems through code. I’ve solved **400+ coding problems** and use Codolio to bring my coding profile together.
 
-</details>
-
-<details open>
+</details><details>
 <summary><strong>⚡ Currently</strong> · <code>~/currently</code></summary>
 
 
@@ -90,8 +86,7 @@ A Java application for managing hostel mess records and billing, using object-or
 
 ## `> ./connect`
 
-<div align="center">
-<details open>
+<div align="center"><details>
 <summary><strong>🔗 Connect with me</strong> · <code>choose a profile</code></summary>
 
 
