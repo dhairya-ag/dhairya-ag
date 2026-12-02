@@ -99,9 +99,14 @@ A Java application for managing hostel mess records and billing, using object-or
 
 </div>
 
-```text
-┌─[~/profile]
-└──╼ $ echo "Thanks for stopping by. Keep building."
-```
+<div align="center">
+
+### Thanks for stopping by — choose what to explore
+
+<a href="https://github.com/dhairya-ag?tab=repositories"><img src="https://img.shields.io/badge/Explore_Projects-00F7A5?style=for-the-badge&logo=github&logoColor=0d1117&labelColor=161b22" alt="Explore Dhairya's GitHub projects" /></a>
+<a href="https://github.com/dhairya-ag?tab=followers"><img src="https://img.shields.io/badge/Follow_on_GitHub-00F7A5?style=for-the-badge&logo=github&logoColor=0d1117&labelColor=161b22" alt="Follow Dhairya on GitHub" /></a>
+<a href="https://www.linkedin.com/in/dhairya-agarwal-33907a315/"><img src="https://img.shields.io/badge/Connect_on_LinkedIn-00F7A5?style=for-the-badge&logo=linkedin&logoColor=0d1117&labelColor=161b22" alt="Connect with Dhairya on LinkedIn" /></a>
+
+</div>
 
 
