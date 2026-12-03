@@ -4,6 +4,7 @@
 
 ### `> student.exe --focus AIML --build useful_things`
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit%20my%20site-00F7A5?style=for-the-badge&logo=googlechrome&logoColor=0d1117&labelColor=161b22)](https://dhairya-ag.github.io/dhairya-ag/)
 [![Profile views](https://komarev.com/ghpvc/?username=dhairya-ag&label=PROFILE+VIEWS&color=00f7a5&style=flat-square)](https://github.com/dhairya-ag)
 [![GitHub followers](https://img.shields.io/github/followers/dhairya-ag?label=FOLLOWERS&style=flat-square&color=00f7a5)](https://github.com/dhairya-ag?tab=followers)
 
