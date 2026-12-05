@@ -37,7 +37,7 @@ class QuestionsSolvedParser(HTMLParser):
 
 
 def inspect_profile_chunks(html):
-    paths = sorted(set(re.findall(r"static/chunks/[A-Za-z0-9_./%()\\[\\]-]+\\.js", html)))
+    paths = sorted(set(re.findall(r"static/chunks/[^ ]+?\.js", html)))
     print(f"Inspecting {len(paths)} Codolio page chunks for public profile data routes.")
     for path in paths:
         try:
@@ -73,7 +73,7 @@ def fetch_count():
             if count_text.isdecimal():
                 return int(count_text)
     match = re.search(
-        r'<div[^>]*id="total_questions"[^>]*>.*?<span[^>]*>\\s*([0-9][0-9,]*)\\s*</span>',
+        r'<div[^>]*id="total_questions"[^>]*>.*?<span[^>]*>\s*([0-9][0-9,]*)\s*</span>',
         html,
         re.IGNORECASE | re.DOTALL,
     )
