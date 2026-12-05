@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
 import json
+import re
 
 PROFILE_URL = "https://codolio.com/profile/dhairya0403"
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,7 +41,7 @@ def fetch_count():
         PROFILE_URL,
         headers={
             "Accept": "text/html",
-            "User-Agent": "DhairyaPortfolioStats/1.0 (+https://dhairya-ag.github.io/dhairya-ag/)",
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         },
     )
     with urlopen(request, timeout=30) as response:
@@ -54,7 +55,16 @@ def fetch_count():
             count_text = words[index + 2].replace(",", "")
             if count_text.isdecimal():
                 return int(count_text)
-    raise RuntimeError("Codolio's public Questions Solved value was not found.")
+    match = re.search(
+        r'<div[^>]*id="total_questions"[^>]*>.*?<span[^>]*>\\s*([0-9][0-9,]*)\\s*</span>',
+        html,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if match:
+        return int(match.group(1).replace(",", ""))
+    title = re.search(r"<title[^>]*>(.*?)</title>", html, re.IGNORECASE | re.DOTALL)
+    page_title = title.group(1).strip() if title else html[:200]
+    raise RuntimeError("Codolio total not found; response page: " + page_title)
 
 
 def main():
