@@ -47,10 +47,19 @@ def inspect_profile_chunks(html):
         except Exception as error:
             print(f"Could not inspect chunk {path}: {type(error).__name__}")
             continue
-        for marker in ("api.codolio.com", "totalQuestionStats", "total_questions"):
-            position = chunk.find(marker)
-            if position >= 0:
-                print(f"Chunk {path} contains {marker}: {chunk[max(0, position - 180):position + 420]}")
+        if "profile" in path.lower():
+            print(f"Profile route chunk: {path}")
+            start = 0
+            while True:
+                position = chunk.find("api.codolio.com", start)
+                if position < 0:
+                    break
+                print(chunk[max(0, position - 220):position + 420])
+                start = position + len("api.codolio.com")
+            for marker in ("totalQuestionStats", "totalQuestionCounts"):
+                position = chunk.find(marker)
+                if position >= 0:
+                    print(f"Profile data shape: {chunk[max(0, position - 180):position + 420]}")
 
 
 def fetch_count():
