@@ -38,8 +38,6 @@ window.PORTFOLIO = {
   education: [
     { degree: "B.Tech, Computer Science Engineering", focus: "AI & Machine Learning · Galgotias University", date: "2024 — Present", note: "CGPA 8.5" },
     { degree: "iOS Student Developer Programme", focus: "Swift · SwiftUI · Apple ecosystem", date: "Ongoing", note: "Learning by building" },
-    { degree: "Class XII · CBSE", focus: "KCM Senior Secondary School", date: "2024", note: "81.4%" },
-    { degree: "Class X · CBSE", focus: "KCM Senior Secondary School", date: "2022", note: "91.6%" }
   ],
   certifications: [
     { name: "Java for Beginners", issuer: "GUVI" },
