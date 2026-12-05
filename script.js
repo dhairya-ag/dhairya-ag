@@ -22,6 +22,22 @@
     $("#educationList").innerHTML = data.education.map((item, index) => `<div class="education-item"><span class="edu-index">0${index + 1}</span><div><h3>${esc(item.degree)}</h3><p>${esc(item.focus)}</p><span class="edu-note">${esc(item.note)}</span></div><span class="edu-date">${esc(item.date)}</span></div>`).join("");
     $("#certList").innerHTML = data.certifications.map((item, index) => `<div class="cert-row"><span>${String(index + 1).padStart(2, "0")}</span><b>${esc(item.name)}</b><span>${esc(item.issuer)}</span><i>↗</i></div>`).join("");
   }
+  async function renderProblemCount() {
+    try {
+      const response = await fetch(new URL("codolio-stats.json", window.location.href), { cache: "no-store" });
+      if (!response.ok) return;
+      const stats = await response.json();
+      const total = Number(stats.questionsSolved);
+      if (!Number.isSafeInteger(total) || total < 0) return;
+      const formatted = total.toLocaleString("en-IN");
+      const heroCount = $(".note-bottom b");
+      const achievementCount = $(".achievement-mark");
+      if (heroCount) heroCount.textContent = `${formatted}+`;
+      if (achievementCount?.firstChild?.nodeType === Node.TEXT_NODE) achievementCount.firstChild.nodeValue = formatted;
+    } catch {
+      // Keep the last displayed value if the latest Codolio snapshot is unavailable.
+    }
+  }
   function renderSocials() {
     $("#socialLinks").innerHTML = data.socials.map(item => `<a href="${esc(safeUrl(item.url))}" target="_blank" rel="noreferrer">${esc(item.label)} ↗</a>`).join("");
     $("#emailText").textContent = data.email; $("#emailText").href = `mailto:${encodeURIComponent(data.email)}`;
@@ -39,7 +55,7 @@
   }
   function setTheme(theme) { document.documentElement.dataset.theme = theme; localStorage.setItem("portfolio-theme", theme); $("#themeToggle").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme"); }
 
-  renderSkills(); renderFilters(); renderProjects(); renderEducation(); renderSocials(); observeReveals();
+  renderSkills(); renderFilters(); renderProjects(); renderEducation(); renderProblemCount(); renderSocials(); observeReveals();
   setTheme(localStorage.getItem("portfolio-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   $("#themeToggle").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
   $("#dialogClose").addEventListener("click", () => $("#projectDialog").close());

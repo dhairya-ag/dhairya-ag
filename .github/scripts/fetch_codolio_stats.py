@@ -1,0 +1,83 @@
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.request import Request, urlopen
+import json
+
+PROFILE_URL = "https://codolio.com/profile/dhairya0403"
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT = ROOT / "codolio-stats.json"
+
+
+class QuestionsSolvedParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.active = False
+        self.div_depth = 0
+        self.text = []
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if not self.active and tag == "div" and attributes.get("id") == "total_questions":
+            self.active = True
+            self.div_depth = 1
+        elif self.active and tag == "div":
+            self.div_depth += 1
+
+    def handle_endtag(self, tag):
+        if self.active and tag == "div":
+            self.div_depth -= 1
+            if self.div_depth == 0:
+                self.active = False
+
+    def handle_data(self, data):
+        if self.active:
+            self.text.append(data)
+
+
+def fetch_count():
+    request = Request(
+        PROFILE_URL,
+        headers={
+            "Accept": "text/html",
+            "User-Agent": "DhairyaPortfolioStats/1.0 (+https://dhairya-ag.github.io/dhairya-ag/)",
+        },
+    )
+    with urlopen(request, timeout=30) as response:
+        html = response.read().decode("utf-8", errors="replace")
+
+    parser = QuestionsSolvedParser()
+    parser.feed(html)
+    words = " ".join(parser.text).split()
+    for index, word in enumerate(words[:-2]):
+        if word.lower() == "questions" and words[index + 1].lower() == "solved":
+            count_text = words[index + 2].replace(",", "")
+            if count_text.isdecimal():
+                return int(count_text)
+    raise RuntimeError("Codolio's public Questions Solved value was not found.")
+
+
+def main():
+    count = fetch_count()
+    previous = {}
+    if OUTPUT.exists():
+        try:
+            previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous = {}
+
+    if previous.get("questionsSolved") == count:
+        print(f"Codolio total unchanged: {count}")
+        return
+
+    snapshot = {
+        "questionsSolved": count,
+        "source": PROFILE_URL,
+        "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+    }
+    OUTPUT.write_text(json.dumps(snapshot, indent=2) + chr(10), encoding="utf-8")
+    print(f"Updated Codolio total: {count}")
+
+
+if __name__ == "__main__":
+    main()
