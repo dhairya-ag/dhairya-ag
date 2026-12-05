@@ -36,6 +36,23 @@ class QuestionsSolvedParser(HTMLParser):
             self.text.append(data)
 
 
+def inspect_profile_chunks(html):
+    paths = sorted(set(re.findall(r"static/chunks/[A-Za-z0-9_./%()\\[\\]-]+\\.js", html)))
+    print(f"Inspecting {len(paths)} Codolio page chunks for public profile data routes.")
+    for path in paths:
+        try:
+            request = Request("https://codolio.com/_next/" + path, headers={"User-Agent": "Mozilla/5.0"})
+            with urlopen(request, timeout=15) as response:
+                chunk = response.read().decode("utf-8", errors="replace")
+        except Exception as error:
+            print(f"Could not inspect chunk {path}: {type(error).__name__}")
+            continue
+        for marker in ("api.codolio.com", "totalQuestionStats", "total_questions"):
+            position = chunk.find(marker)
+            if position >= 0:
+                print(f"Chunk {path} contains {marker}: {chunk[max(0, position - 180):position + 420]}")
+
+
 def fetch_count():
     request = Request(
         PROFILE_URL,
@@ -64,6 +81,7 @@ def fetch_count():
         return int(match.group(1).replace(",", ""))
     title = re.search(r"<title[^>]*>(.*?)</title>", html, re.IGNORECASE | re.DOTALL)
     page_title = title.group(1).strip() if title else html[:200]
+    inspect_profile_chunks(html)
     raise RuntimeError("Codolio total not found; response page: " + page_title)
 
 
