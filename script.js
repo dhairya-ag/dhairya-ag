@@ -4,6 +4,40 @@
   const esc = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
   const safeUrl = value => { try { const url = new URL(value); return ["https:", "http:"].includes(url.protocol) ? url.href : ""; } catch { return ""; } };
 
+  function bindProjectDepth() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll(".project-card").forEach(card => {
+      if (card.dataset.depthBound) return;
+      card.dataset.depthBound = "true";
+      card.addEventListener("pointermove", event => {
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        card.style.setProperty("--card-rx", (-y * 3.5) + "deg");
+        card.style.setProperty("--card-ry", (x * 4) + "deg");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.removeProperty("--card-rx");
+        card.style.removeProperty("--card-ry");
+      });
+    });
+  }
+  function setupHeroDepth() {
+    const stage = $("#heroStage");
+    if (!stage || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    stage.addEventListener("pointermove", event => {
+      const bounds = stage.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      stage.style.setProperty("--tilt-x", (-y * 10) + "deg");
+      stage.style.setProperty("--tilt-y", (x * 13) + "deg");
+    });
+    stage.addEventListener("pointerleave", () => {
+      stage.style.setProperty("--tilt-x", "0deg");
+      stage.style.setProperty("--tilt-y", "0deg");
+    });
+  }
+
   function renderSkills() {
     $("#skillGroups").innerHTML = data.skills.map(group => `<div class="skill-group"><span>${esc(group.name)}</span><div>${group.items.map(item => `<span class="skill-pill">${esc(item)}</span>`).join("")}</div></div>`).join("");
   }
@@ -12,6 +46,7 @@
     $("#projectGrid").innerHTML = projects.map(project => `<article class="project-card reveal" data-project="${esc(project.number)}"><div class="project-art ${esc(project.tone)}"><div class="project-art-top"><span>${esc(project.category.toUpperCase())}</span><span>${esc(project.year)}</span></div><div class="project-icon">${esc(project.icon)}</div><div class="project-art-bottom"><span>PROJECT ${esc(project.number)}</span><span>↗</span></div><button class="card-hit" aria-label="View ${esc(project.title)} details"></button></div><div class="project-info"><div><span class="project-kicker">${esc(project.number)} <i>·</i> ${esc(project.year)}</span><h3>${esc(project.title)}</h3></div><p>${esc(project.description)}</p><div class="tag-row">${project.tags.map(tag => `<span>${esc(tag)}</span>`).join("")}</div></div></article>`).join("");
     document.querySelectorAll(".project-card").forEach(card => card.addEventListener("click", () => openProject(card.dataset.project)));
     observeReveals();
+    bindProjectDepth();
   }
   function renderFilters() {
     const filters = ["All", ...new Set(data.projects.map(project => project.category.split(" · ")[0]))];
@@ -55,7 +90,7 @@
   }
   function setTheme(theme) { document.documentElement.dataset.theme = theme; localStorage.setItem("portfolio-theme", theme); $("#themeToggle").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme"); }
 
-  renderSkills(); renderFilters(); renderProjects(); renderEducation(); renderProblemCount(); renderSocials(); observeReveals();
+  renderSkills(); renderFilters(); renderProjects(); renderEducation(); renderProblemCount(); renderSocials(); observeReveals(); setupHeroDepth();
   setTheme(localStorage.getItem("portfolio-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   $("#themeToggle").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
   $("#dialogClose").addEventListener("click", () => $("#projectDialog").close());
